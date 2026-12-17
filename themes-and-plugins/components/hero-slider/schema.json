@@ -1,7 +1,7 @@
 {
     "type": "hero-slider",
     "label": "Hero-Slider",
-    "help": "Layout wählen: Vollflächig legt den Text über das Bildkarussell (klassischer Hero, Text bleibt als Overlay stehen). Bildkarussell oben zeigt das Karussell in normaler Höhe, Text separat darunter. Geteilt zeigt Text und Bildkarussell nebeneinander auf hellem Grund, ohne Overlay.",
+    "help": "Layout wählen: Vollflächig legt den Text über das Bildkarussell (klassischer Hero, Text bleibt als Overlay stehen). Bildkarussell oben zeigt das Karussell in normaler Höhe, Text separat darunter. Geteilt zeigt Text und Bildkarussell nebeneinander auf hellem Grund, ohne Overlay. Die Einstellung „Hintergrund“ wirkt nur bei „Karussell oben“ und „Geteilt“, beim vollflächigen Layout verdecken die Bilder die Fläche.",
     "requires_core": "2.2.2",
     "needs_swiper": true,
     "fields": [

@@ -1,5 +1,9 @@
 # Changelog – Components
 
+## 1.3.1 – 2026-12-17
+
+Hero-Slider: die Hintergrund-Einstellung greift jetzt beim geteilten Layout; bei „Dunkel“ bleiben Schrift und Buttons lesbar.
+
 ## 1.3.0 – 2026-10-16
 
 Neue Component „team“: Mitarbeiter-Raster mit Porträt, Name, Funktion und Detailzeilen; ohne Foto erscheinen die Initialen.
