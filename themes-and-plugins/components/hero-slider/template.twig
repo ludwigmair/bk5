@@ -1,6 +1,10 @@
 {% set activeSlides = slides|filter(slide => slide.active is not defined or slide.active) %}
 {% set layout = layout|default('overlay') %}
 
+{# Nur stacked/split: overlay liegt komplett auf Bildern, dort ist der Section-Hintergrund nie sichtbar. #}
+{% set background = section.background|default('auto') %}
+{% set dark = background == 'dark' %}
+
 {% if layout == 'stacked' %}
 <section id="{{ id }}" class="mx-auto max-w-6xl px-4 py-20 md:px-8">
     <div class="relative swiper min-w-0 overflow-hidden rounded-[var(--brand-radius)]" data-hero-swiper-plain>
@@ -24,46 +28,46 @@
     </div>
     <div class="mt-6 max-w-2xl">
         {% if kicker %}
-        <p class="font-display text-xs font-medium uppercase tracking-[0.28em] text-primary">{{ kicker }}</p>
+        <p class="font-display text-xs font-medium uppercase tracking-[0.28em] {{ dark ? 'text-secondary' : 'text-primary' }}">{{ kicker }}</p>
         {% endif %}
         <h1 class="mt-2 font-display text-3xl font-semibold leading-[1.1] md:text-4xl">{{ heading }}</h1>
         {% if claim %}
         <p class="mt-2 font-display text-lg italic text-secondary">{{ claim }}</p>
         {% endif %}
         {% if lead %}
-        <p class="mt-4 leading-relaxed text-walnut/75">{{ lead|rich }}</p>
+        <p class="mt-4 leading-relaxed {{ dark ? 'text-ash/85' : 'text-walnut/75' }}">{{ lead|rich }}</p>
         {% endif %}
         <div class="mt-6 flex flex-wrap gap-3 font-display">
             {% if cta_primary_label %}
-            <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold hover:brightness-110 {{ config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary bg-primary text-white' : 'border-secondary bg-secondary text-white' }}" href="{{ cta_primary_href|default('#kontakt') }}">{{ cta_primary_label }}</a>
+            <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold hover:brightness-110 {{ dark ? 'border-secondary bg-secondary text-walnut' : (config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary bg-primary text-white' : 'border-secondary bg-secondary text-white') }}" href="{{ cta_primary_href|default('#kontakt') }}">{{ cta_primary_label }}</a>
             {% endif %}
             {% if cta_secondary_label %}
-            <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold {{ config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary/30 text-primary hover:bg-primary/5' : 'border-secondary text-secondary hover:bg-secondary/5' }}" href="{{ cta_secondary_href|default('#galerie') }}">{{ cta_secondary_label }}</a>
+            <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold {{ dark ? 'border-ash/40 text-ash hover:bg-white/10' : (config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary/30 text-primary hover:bg-primary/5' : 'border-secondary text-secondary hover:bg-secondary/5') }}" href="{{ cta_secondary_href|default('#galerie') }}">{{ cta_secondary_label }}</a>
             {% endif %}
         </div>
     </div>
 </section>
 
 {% elseif layout == 'split' %}
-<section id="{{ id }}" class="bg-ash">
+<section id="{{ id }}"{% if background == 'auto' %} class="bg-ash"{% endif %}>
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-16 md:px-8 md:py-24">
         <div>
             {% if kicker %}
-            <p class="font-display text-xs font-medium uppercase tracking-[0.28em] text-primary">{{ kicker }}</p>
+            <p class="font-display text-xs font-medium uppercase tracking-[0.28em] {{ dark ? 'text-secondary' : 'text-primary' }}">{{ kicker }}</p>
             {% endif %}
             <h1 class="mt-3 font-display text-4xl font-semibold leading-[1.1] md:text-5xl">{{ heading }}</h1>
             {% if claim %}
             <p class="mt-3 font-display text-xl italic text-secondary">{{ claim }}</p>
             {% endif %}
             {% if lead %}
-            <p class="mt-5 max-w-md text-lg leading-relaxed text-walnut/75">{{ lead|rich }}</p>
+            <p class="mt-5 max-w-md text-lg leading-relaxed {{ dark ? 'text-ash/85' : 'text-walnut/75' }}">{{ lead|rich }}</p>
             {% endif %}
             <div class="mt-8 flex flex-wrap gap-3 font-display">
                 {% if cta_primary_label %}
-                <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold hover:brightness-110 {{ config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary bg-primary text-white' : 'border-secondary bg-secondary text-white' }}" href="{{ cta_primary_href|default('#kontakt') }}">{{ cta_primary_label }}</a>
+                <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold hover:brightness-110 {{ dark ? 'border-secondary bg-secondary text-walnut' : (config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary bg-primary text-white' : 'border-secondary bg-secondary text-white') }}" href="{{ cta_primary_href|default('#kontakt') }}">{{ cta_primary_label }}</a>
                 {% endif %}
                 {% if cta_secondary_label %}
-                <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold {{ config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary/30 text-primary hover:bg-primary/5' : 'border-secondary text-secondary hover:bg-secondary/5' }}" href="{{ cta_secondary_href|default('#galerie') }}">{{ cta_secondary_label }}</a>
+                <a class="inline-flex h-[54px] cursor-pointer items-center rounded-[var(--brand-radius)] border-2 px-[30px] text-lg font-semibold {{ dark ? 'border-ash/40 text-ash hover:bg-white/10' : (config.brand.hero_cta|default('primary') == 'primary' ? 'border-primary/30 text-primary hover:bg-primary/5' : 'border-secondary text-secondary hover:bg-secondary/5') }}" href="{{ cta_secondary_href|default('#galerie') }}">{{ cta_secondary_label }}</a>
                 {% endif %}
             </div>
         </div>
